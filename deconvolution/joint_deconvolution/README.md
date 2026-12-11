@@ -40,36 +40,4 @@ The per-view alternative, where each view is deconvolved on its own and the two 
   `psfr2.tiff`).
 - The whole volume is held in memory (about 10 float32/complex64 copies of the stack), so crop large volumes first.
 
-## Checks
 
-- On Guo's test data (`WBDeconvolution/DataForTest_lightsheet`), these functions reproduce his single-view traditional
-  RL result (10 iterations) to within 1 grey level of his 16-bit output.
-- On a synthetic sample (points; PSF A elongated along z, PSF B along x; Poisson noise), the median point FWHM
-  (z / y / x, voxels) was:
-
-  | | z | y | x |
-  |---|---|---|---|
-  | view A | 9.3 | 2.5 | 2.5 |
-  | view B | 2.6 | 2.6 | 8.2 |
-  | mean of views | 7.3 | 2.9 | 6.0 |
-  | RL, 5 iterations | 2.6 | 1.8 | 2.6 |
-  | RL, 20 iterations | 1.8 | 1.4 | 1.7 |
-  | WB, 1 iteration | 2.6 | 1.9 | 2.7 |
-  | WB, 3 iterations | 1.9 | 1.5 | 2.0 |
-
-- The WB result has not been compared with Guo's own: his WB test-output folder is empty.
-
-## Earlier notebooks
-
-This replaces three notebooks and two scripts from 2025:
-
-- `D:\Data\Microglia\2025_07_new_dw_pipeline\wbdeconvtest\`: `dualvew_deconv_python.ipynb`,
-  `dualview_deconv_WB_claude.py`, `dualview_deconv_WB_claude_v2.py`
-- `D:\Data\Microglia\2025_10_28_R6_dw_fusion_deconv_testing\dualvew_deconv.ipynb`
-- `Y:\RAW_DATA\dSPIM\2025_11_dualview\R6_dw\dualvew_deconv_python.ipynb`
-
-All of them used traditional RL only. The two scripts could also load a WB back projector from a file, but couldn't build
-one.
-
-In `2025_10_28_R6_dw_fusion_deconv_testing\dualvew_deconv.ipynb`, `output1.zarr` ... `output8.zarr` are the estimates after
-2 ... 9 iterations (0-based indexing), not 1 ... 8.
