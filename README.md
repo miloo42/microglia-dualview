@@ -7,6 +7,8 @@ per-view GPU deconvolution and geometric-mean fusion, and registration of the fu
 - `bigstitcher-macros-singlechannel/run_all.ps1`: PowerShell, all steps for a list of dual-view acquisitions:
   diSPIM_utils preprocessing (h5/xml, raw data read in place), then the three macros; edit the settings at the top
 - `deconvolution/dualview_deconv.py`: library, chunked Richardson-Lucy per view (tnia, CuPy, dask) and `fuse_gmean`
+- `deconvolution/joint_deconvolution/`: joint dual-view RL after Guo et al. 2020, with traditional or Wiener-Butterworth
+  back projectors: `joint_deconv_basics.ipynb` (the bare algorithm) and `joint_deconv.py` (batch processing, to-do list)
 - `fov-registration/fov_registration.py`: library, phase correlation of the fused FOV to the lowres overview;
   `view_registered_fovs.py` shows the result in napari
 - `atlas-registration/`: library `slab_atlas`, registration of the fused slab to the Allen atlas CCFv3
@@ -46,4 +48,5 @@ Guo et al. deconvolve both views jointly: one estimate, initialized as (A + B) /
 (PSF A) and view B (PSF B) in every iteration (`WBDeconvolution/DeconDualView.m`). For large cleared-tissue
 volumes they do this in 640^3 subvolumes and crop 45 px from each edge
 (`ClearedTissueProcessing/BigData_Postprocessing.m`). The current pipeline instead deconvolves each view on its
-own and fuses by geometric mean.
+own and fuses by geometric mean. A port of Guo's joint deconvolution, without subvolumes yet, is in
+`deconvolution/joint_deconvolution/`.
