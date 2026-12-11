@@ -4,6 +4,8 @@ Processing of dual-view light-sheet data of microglia: BigStitcher view registra
 per-view GPU deconvolution and geometric-mean fusion, and registration of the fused FOV to the lowres overview.
 
 - `bigstitcher-macros-singlechannel/`, `bigstitcher-macros-multichannel-multiview/`: headless Fiji macros
+- `bigstitcher-macros-singlechannel/run_all.ps1`: PowerShell, all steps for a list of dual-view acquisitions:
+  diSPIM_utils preprocessing (h5/xml, raw data read in place), then the three macros; edit the settings at the top
 - `deconvolution/dualview_deconv.py`: library, chunked Richardson-Lucy per view (tnia, CuPy, dask) and `fuse_gmean`
 - `fov-registration/fov_registration.py`: library, phase correlation of the fused FOV to the lowres overview;
   `view_registered_fovs.py` shows the result in napari
